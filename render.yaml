@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: workplace-conversation-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-sonnet-4-20250514
+      - key: PORT
+        value: 8787
+      - key: DAILY_LIMIT
+        value: 20
+      - key: APP_TOKEN
+        sync: false
